@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Logo -->
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo Ferretería">
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+
+    <div>
+      <label style="display: block; margin-bottom: 5px;">
+        Correo electrónico
+      </label>
+      <input
+        type="email"
+        [(ngModel)]="email"
+        style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+    </div>
+
+    <div>
+      <label style="display: block; margin-bottom: 5px;">
+        Contraseña
+      </label>
+      <input
+        type="password"
+        [(ngModel)]="password"
+        style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+    </div>
+
+    <button
+      (click)="login()"
+      style="background-color: #3880ff; color: white; padding: 12px; border-radius: 8px; font-size: 16px; border: none; margin-top: 10px;">
+      Iniciar sesión
+    </button>
+
+    <button
+      (click)="goToRegister()"
+      style="background: none; color: #3880ff; border: none; margin-top: 10px;">
+      ¿No tienes cuenta? Regístrate
+    </button>
+
+  </div>
+</ion-content>

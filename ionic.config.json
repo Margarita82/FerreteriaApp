@@ -1,0 +1,7 @@
+{
+  "name": "FerreteriaApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

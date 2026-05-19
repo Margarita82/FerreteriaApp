@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="volver()">
+        <ion-icon name="arrow-back"></ion-icon>
+        volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Nueva Venta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-searchbar [(ngModel)]="terminoBusqueda" (ionInput)="buscarProductos()" placeholder="Buscar por nombre o SKU"></ion-searchbar>
+
+  <ion-list>
+    <ion-item *ngFor="let producto of productosFiltrados">
+      <ion-label>
+        <h2>{{ producto.nombre }}</h2>
+        <p>SKU: {{ producto.sku }} | Stock: {{ producto.stock }} | S/ {{ producto.precio }}</p>
+      </ion-label>
+      <ion-button (click)="agregarAlCarrito(producto)" [disabled]="producto.stock === 0">Agregar</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-card *ngIf="carrito.length > 0">
+    <ion-card-header>
+      <ion-card-title>Carrito</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let item of carrito; let i = index">
+          <ion-label>
+            <h3>{{ item.nombreProducto }}</h3>
+            <p>Cantidad: {{ item.cantidad }} x S/ {{ item.precioUnitario }}</p>
+            <p>Subtotal: S/ {{ item.subtotal }}</p>
+          </ion-label>
+          <ion-button fill="clear" color="danger" (click)="eliminarDelCarrito(i)">Eliminar</ion-button>
+        </ion-item>
+      </ion-list>
+      <ion-item>
+        <ion-label><strong>Total:</strong></ion-label>
+        <ion-label slot="end"><strong>S/ {{ totalVenta }}</strong></ion-label>
+      </ion-item>
+      <ion-button expand="block" (click)="confirmarVenta()">Confirmar Venta</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
