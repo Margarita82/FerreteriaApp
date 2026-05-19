@@ -1,17 +1,22 @@
+<!-- src/app/pages/inventario/inventario.page.html -->
+
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar color="primary">
+
+    <!-- Reemplaza el botón "Volver" por el botón hamburguesa -->
     <ion-buttons slot="start">
-      <ion-button (click)="volver()">
-        <ion-icon name="arrow-back"></ion-icon>
-        Volver
-      </ion-button>
+      <ion-menu-button menu="main-menu"></ion-menu-button>
     </ion-buttons>
+
     <ion-title>Inventario</ion-title>
+
+    <!-- Botón para agregar producto -->
     <ion-buttons slot="end">
       <ion-button (click)="abrirModalProducto()">
         <ion-icon name="add"></ion-icon>
       </ion-button>
     </ion-buttons>
+
   </ion-toolbar>
 </ion-header>
 
@@ -25,15 +30,17 @@
           <ion-card-content>{{ totalStock }}</ion-card-content>
         </ion-card>
       </ion-col>
+
       <ion-col>
         <ion-card>
           <ion-card-header>Sin Stock</ion-card-header>
           <ion-card-content>{{ sinStock }}</ion-card-content>
         </ion-card>
       </ion-col>
+
       <ion-col>
         <ion-card>
-          <ion-card-header>Stock Bajo (<5)</ion-card-header>
+          <ion-card-header>Stock Bajo (&lt; 5)</ion-card-header>
           <ion-card-content>{{ stockBajo }}</ion-card-content>
         </ion-card>
       </ion-col>
@@ -45,11 +52,23 @@
     <ion-item *ngFor="let producto of productos">
       <ion-label>
         <h2>{{ producto.nombre }}</h2>
-        <p>SKU: {{ producto.sku }} | Stock: {{ producto.stock }} | S/ {{ producto.precio }}</p>
+        <p>
+          SKU: {{ producto.sku }} |
+          Stock: {{ producto.stock }} |
+          S/ {{ producto.precio }}
+        </p>
       </ion-label>
+
       <ion-buttons slot="end">
-        <ion-button (click)="editarProducto(producto)">Editar</ion-button>
-        <ion-button (click)="eliminarProducto(producto.id!)" color="danger">Eliminar</ion-button>
+        <ion-button (click)="editarProducto(producto)">
+          Editar
+        </ion-button>
+
+        <ion-button
+          color="danger"
+          (click)="eliminarProducto(producto.id!)">
+          Eliminar
+        </ion-button>
       </ion-buttons>
     </ion-item>
   </ion-list>

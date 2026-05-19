@@ -1,5 +1,7 @@
 <ion-app>
-  <ion-split-pane contentId="main-content">
+
+  <!-- Mostrar el menú solo en las páginas internas -->
+  <ion-split-pane *ngIf="mostrarMenu" contentId="main-content">
 
     <ion-menu menuId="main-menu" contentId="main-content" side="start">
       <ion-header>
@@ -10,17 +12,64 @@
 
       <ion-content>
         <ion-list>
-          <ion-item routerLink="/dashboard">Dashboard</ion-item>
-          <ion-item routerLink="/inventario">Inventario</ion-item>
-          <ion-item routerLink="/ventas">Ventas</ion-item>
-          <ion-item routerLink="/reportes">Reportes</ion-item>
-          <ion-item routerLink="/clientes">Clientes</ion-item>
-          <ion-item routerLink="/login">Cerrar sesión</ion-item>
+
+          <ion-item
+            button
+            [routerLink]="['/dashboard']"
+            routerDirection="root"
+            routerLinkActive="selected">
+            Dashboard
+          </ion-item>
+
+          <ion-item
+            button
+            [routerLink]="['/inventario']"
+            routerDirection="root"
+            routerLinkActive="selected">
+            Inventario
+          </ion-item>
+
+          <ion-item
+            button
+            [routerLink]="['/ventas']"
+            routerDirection="root"
+            routerLinkActive="selected">
+            Ventas
+          </ion-item>
+
+          <ion-item
+            button
+            [routerLink]="['/reportes']"
+            routerDirection="root"
+            routerLinkActive="selected">
+            Reportes
+          </ion-item>
+
+          <ion-item
+            button
+            [routerLink]="['/clientes']"
+            routerDirection="root"
+            routerLinkActive="selected">
+            Clientes
+          </ion-item>
+
+          <ion-item
+            button
+            [routerLink]="['/login']"
+            routerDirection="root">
+            Cerrar sesión
+          </ion-item>
+
         </ion-list>
       </ion-content>
     </ion-menu>
 
+    <!-- Aquí se cargan las páginas -->
     <ion-router-outlet id="main-content"></ion-router-outlet>
 
   </ion-split-pane>
+
+  <!-- Login sin menú -->
+  <ion-router-outlet *ngIf="!mostrarMenu"></ion-router-outlet>
+
 </ion-app>

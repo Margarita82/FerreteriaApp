@@ -1,20 +1,36 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, AfterViewInit } from '@angular/core';
-import { IonicModule, MenuController } from '@ionic/angular';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
   standalone: true,
-  imports: [IonicModule],
+  // IMPORTANTE: agregar RouterModule
+  imports: [IonicModule, CommonModule, RouterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class AppComponent implements AfterViewInit {
-  private menu = inject(MenuController);
+export class AppComponent {
+  mostrarMenu = false;
 
-  constructor() {}
+  private router = inject(Router);
 
-  ngAfterViewInit() {
-    this.menu.enable(true, 'main-menu');
+  constructor() {
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        const url = this.router.url;
+
+        // Mostrar el menú solo en las páginas internas del sistema
+        this.mostrarMenu =
+          url.startsWith('/dashboard') ||
+          url.startsWith('/inventario') ||
+          url.startsWith('/ventas') ||
+          url.startsWith('/reportes') ||
+          url.startsWith('/clientes');
+      });
   }
 }

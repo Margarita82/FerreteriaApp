@@ -17,30 +17,15 @@ export class DashboardPage {
   private authService = inject(AuthService);
   private menu = inject(MenuController);
 
-  // Se ejecuta cada vez que entras al Dashboard
+  // Habilita el menú al ingresar al Dashboard
   async ionViewWillEnter() {
     await this.menu.enable(true, 'main-menu');
-    await this.menu.open('main-menu'); // Fuerza a mostrarlo
   }
 
-  irAInventario() {
-    this.router.navigate(['/inventario']);
-  }
-
-  irAVentas() {
-    this.router.navigate(['/ventas']);
-  }
-
-  irAReportes() {
-    this.router.navigate(['/reportes']);
-  }
-
-  irAClientes() {
-    this.router.navigate(['/clientes']);
-  }
-
+  // Cerrar sesión
   async logout() {
     await this.authService.logout();
+    await this.menu.close('main-menu');
     await this.menu.enable(false, 'main-menu');
     this.router.navigate(['/login'], { replaceUrl: true });
   }
